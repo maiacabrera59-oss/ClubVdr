@@ -1,44 +1,77 @@
-const { sql, poolPromise } = require('../config/db');
+const { sql, getConnection } = require("../config/db");
+
 
 // GET /api/cuotas/impagas
-const getCuotasImpagas = async (req, res) => {
-  try {
-    const pool = await poolPromise;
-    const result = await pool.request().execute('usp_CuotasImpagas');
-    res.json(result.recordset);
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
+const obtenerCuotasImpagas = async (req, res) => {
+    try {
+        const pool = await getConnection();
+
+        const result = await pool
+            .request()
+            .execute("usp_CuotasImpagas");
+
+        res.status(200).json(result.recordset);
+
+    } catch (error) {
+        console.error("Error al obtener cuotas impagas:", error);
+
+        res.status(500).json({
+            mensaje: "Error al obtener las cuotas impagas",
+            error: error.message
+        });
+    }
 };
+
 
 // PUT /api/cuotas/:id/pago
 const registrarPago = async (req, res) => {
-  const { id } = req.params;
-  const idCuota = parseInt(id, 10);
+    try {
+        const id = Number(req.params.id);
 
-  if (isNaN(idCuota)) {
-    return res.status(400).json({ error: 'ID de cuota inválido' });
-  }
+        // Validar ID
+        if (!Number.isInteger(id) || id <= 0) {
+            return res.status(400).json({
+                mensaje: "El ID de la cuota no es válido"
+            });
+        }
 
-  try {
-    const pool = await poolPromise;
-    await pool.request()
-      .input('IdCuota', sql.Int, idCuota)
-      .execute('usp_RegistrarPago');
+        const pool = await getConnection();
 
-    res.json({ mensaje: 'Pago registrado con éxito' });
-  } catch (err) {
-    if (err.number === 50002) {
-      return res.status(404).json({ error: 'La cuota no existe' });
+        await pool
+            .request()
+            .input("IdCuota", sql.Int, id)
+            .execute("usp_RegistrarPago");
+
+        res.status(200).json({
+            mensaje: "Pago registrado correctamente"
+        });
+
+    } catch (error) {
+        console.error("Error al registrar pago:", error);
+
+        // Cuota inexistente
+        if (error.number === 50002) {
+            return res.status(404).json({
+                mensaje: "La cuota no existe"
+            });
+        }
+
+        // Cuota ya pagada
+        if (error.number === 50008) {
+            return res.status(400).json({
+                mensaje: "La cuota ya estaba pagada"
+            });
+        }
+
+        res.status(500).json({
+            mensaje: "Error interno al registrar el pago",
+            error: error.message
+        });
     }
-    if (err.number === 50008) {
-      return res.status(400).json({ error: 'La cuota ya se encuentra pagada' });
-    }
-    res.status(500).json({ error: err.message });
-  }
 };
 
+
 module.exports = {
-  getCuotasImpagas,
-  registrarPago
+    obtenerCuotasImpagas,
+    registrarPago
 };
