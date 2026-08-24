@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club Atlético Villa del Rosario - Panel de gestión</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+    <header>
+        <h1>Club Villa del Rosario</h1>
+        <p>Panel de gestión: socios y cuotas</p>
+    </header>
+
+    <nav>
+        <a href="#resumen">Resumen</a>
+        <a href="#reportes">Reportes</a>
+        <a href="#impagas">Cuotas impagas</a>
+    </nav>
+
+    <div class="contenedor-principal">
+
+        <!-- RESUMEN -->
+        <section id="resumen" class="resumen">
+
+            <div class="kpi">
+                <p class="kpi-valor" id="kpiSocios">—</p>
+                <p class="kpi-titulo">Socios</p>
+            </div>
+
+            <div class="kpi">
+                <p class="kpi-valor" id="kpiRecaudado">—</p>
+                <p class="kpi-titulo">Recaudado (may–ago)</p>
+            </div>
+
+            <div class="kpi alerta">
+                <p class="kpi-valor" id="kpiDeuda">—</p>
+                <p class="kpi-titulo">Deuda total</p>
+            </div>
+
+            <div class="kpi alerta">
+                <p class="kpi-valor" id="kpiImpagas">—</p>
+                <p class="kpi-titulo">Cuotas impagas</p>
+            </div>
+
+            <!-- DEUDA PROMEDIO -->
+            <div class="kpi alerta">
+                <p class="kpi-valor" id="kpiDeudaPromedio">—</p>
+                <p class="kpi-titulo">Deuda promedio por deudor</p>
+            </div>
+
+            <!-- CUOTA MÁS CARA -->
+            <div class="kpi">
+                <p class="kpi-valor" id="kpiCuotaCara">—</p>
+                <p class="kpi-titulo" id="kpiActividadCara">
+                    Cuota más cara
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- REPORTES -->
+        <section id="reportes" class="fila-reportes">
+
+            <!-- SOCIOS POR ACTIVIDAD -->
+            <div class="seccion">
+                <h2>Socios por actividad</h2>
+
+                <table class="tabla" id="tablaActividades">
+                    <thead>
+                        <tr>
+                            <th>Actividad</th>
+                            <th>Cuota</th>
+                            <th>Socios</th>
+                        </tr>
+                    </thead>
+
+                    <tbody></tbody>
+                </table>
+            </div>
+
+
+            <!-- RECAUDACIÓN POR MES -->
+            <!-- RECAUDACIÓN POR MES -->
+<div class="seccion">
+    <h2>Recaudación por mes</h2>
+
+<div class="filtro-periodo">
+
+    <div class="filtro-fechas">
+        <div class="campo-fecha">
+            <label for="desde">Desde</label>
+            <input type="text" id="desde" placeholder="AAAA-MM" maxlength="7">
+        </div>
+
+        <div class="campo-fecha">
+            <label for="hasta">Hasta</label>
+            <input type="text" id="hasta" placeholder="AAAA-MM" maxlength="7">
+        </div>
+    </div>
+
+    <div class="filtro-botones">
+        <button id="btnFiltrar" type="button">Filtrar</button>
+        <button id="btnMostrarTodo" type="button">Mostrar todo</button>
+    </div>
+
+</div>
+
+    <table class="tabla" id="tablaRecaudacion">
+        <thead>
+            <tr>
+                <th>Período</th>
+                <th>Recaudado</th>
+                <th>Pendiente</th>
+            </tr>
+        </thead>
+
+        <tbody></tbody>
+    </table>
+</div>
+
+            <!-- DEUDORES CRÓNICOS -->
+            <div class="seccion">
+
+                <h2>Deudores crónicos (+ de 2 cuotas)</h2>
+
+                <table class="tabla" id="tablaDeudores">
+
+                    <thead>
+                        <tr>
+                            <th>Socio</th>
+                            <th>Actividad</th>
+                            <th>Impagas</th>
+                            <th>Deuda</th>
+                        </tr>
+                    </thead>
+
+                    <tbody></tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- RECAUDACIÓN POR ACTIVIDAD -->
+            <div class="seccion">
+
+                <h2>Recaudación por actividad</h2>
+
+                <table
+                    class="tabla"
+                    id="tablaRecaudacionActividad"
+                >
+
+                    <thead>
+                        <tr>
+                            <th>Actividad</th>
+                            <th>Recaudado</th>
+                        </tr>
+                    </thead>
+
+                    <tbody></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- CUOTAS IMPAGAS -->
+        <section id="impagas" class="seccion">
+
+            <h2>Cuotas impagas — registrar pagos</h2>
+
+            <p id="mensaje" class="mensaje"></p>
+
+            <div
+                id="listadoImpagas"
+                class="tarjetas"
+            >
+                <!-- Las tarjetas se generan desde app.js -->
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p>© 2026, Club Atlético Villa del Rosario</p>
+    </footer>
+
+
+    <script src="app.js"></script>
+
+</body>
+</html>

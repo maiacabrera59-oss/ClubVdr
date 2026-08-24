@@ -6,7 +6,8 @@ const {
     obtenerResumen,
     obtenerSociosPorActividad,
     obtenerRecaudacion,
-    obtenerDeudores
+    obtenerDeudores,
+    obtenerRecaudacionPorActividad
 } = require("../controllers/reportesController");
 
 
@@ -21,6 +22,9 @@ router.get("/recaudacion", obtenerRecaudacion);
 
 // GET /api/reportes/deudores
 router.get("/deudores", obtenerDeudores);
+
+// GET /api/reportes/recaudacion-por-actividad
+router.get("/recaudacion-por-actividad", obtenerRecaudacionPorActividad);
 
 
 module.exports = router;

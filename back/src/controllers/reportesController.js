@@ -1,3 +1,5 @@
+
+const sql = require("mssql");
 const { getConnection } = require("../config/db");
 
 // GET /api/reportes/resumen
@@ -49,8 +51,17 @@ const obtenerRecaudacion = async (req, res) => {
     try {
         const pool = await getConnection();
 
-        const result = await pool
-            .request()
+        const desde = req.query.desde || null;
+
+        const request = pool.request();
+
+        if (desde) {
+            request.input("Desde", sql.Char(7), desde);
+        } else {
+            request.input("Desde", sql.Char(7), null);
+        }
+
+        const result = await request
             .execute("usp_RecaudacionPorMes");
 
         res.status(200).json(result.recordset);
@@ -88,9 +99,36 @@ const obtenerDeudores = async (req, res) => {
 };
 
 
+// GET /api/reportes/recaudacion-por-actividad
+const obtenerRecaudacionPorActividad = async (req, res) => {
+    try {
+        const pool = await getConnection();
+
+        const result = await pool
+            .request()
+            .execute("usp_RecaudacionPorActividad");
+
+        res.status(200).json(result.recordset);
+
+    } catch (error) {
+        console.error(
+            "Error al obtener recaudación por actividad:",
+            error
+        );
+
+        res.status(500).json({
+            mensaje: "Error al obtener la recaudación por actividad",
+            error: error.message
+        });
+    }
+};
+
+
 module.exports = {
     obtenerResumen,
     obtenerSociosPorActividad,
     obtenerRecaudacion,
-    obtenerDeudores
+    obtenerDeudores,
+    obtenerRecaudacionPorActividad
 };
+

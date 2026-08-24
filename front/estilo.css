@@ -1,0 +1,425 @@
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #d2daeb;
+    color: #2d3436;
+}
+
+
+header {
+    background-color: #1a237e;
+    color: #ffffff;
+    text-align: center;
+    padding: 24px 16px;
+}
+
+header p {
+    opacity: 0.85;
+}
+
+/* --- Navegación --- */
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    background-color: #0d1440;
+    padding: 12px;
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    align-items: center;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* --- Contenido principal --- */
+.contenedor-principal {
+    max-width: 1100px;
+    margin: 24px auto;
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* --- Tarjetas KPI de resumen --- */
+.resumen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.kpi {
+    flex: 1 1 200px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    padding: 18px;
+    text-align: center;
+    border-top: 5px solid #1a237e;
+}
+
+.kpi.alerta {
+    border-top-color: #c62828;
+}
+
+.kpi-valor {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #1a237e;
+}
+
+.kpi.alerta .kpi-valor {
+    color: #c62828;
+}
+
+.kpi-titulo {
+    color: #666;
+    font-size: 0.9rem;
+    margin-top: 4px;
+}
+
+/* --- Secciones y reportes --- */
+.fila-reportes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.seccion {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    flex: 1 1 320px;
+}
+
+.seccion h2 {
+    color: #1a237e;
+    margin-bottom: 14px;
+    font-size: 1.15rem;
+}
+.filtro-periodo {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.filtro-fechas {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.campo-fecha {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.campo-fecha label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #1a237e;
+}
+
+.campo-fecha input {
+    border: 1px solid #1a237e55;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 0.9rem;
+}
+
+.campo-fecha input:focus {
+    outline: none;
+    border-color: #1a237e;
+    box-shadow: 0 0 0 2px #1a237e22;
+}
+
+.filtro-botones {
+    display: flex;
+    gap: 10px;
+}
+
+.filtro-botones button {
+    border: none;
+    border-radius: 20px;
+    padding: 8px 20px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+#btnFiltrar {
+    background-color: #1a237e;
+    color: #ffffff;
+}
+
+#btnFiltrar:hover {
+    background-color: #0d1440;
+}
+
+#btnMostrarTodo {
+    background-color: #ffffff;
+    color: #1a237e;
+    border: 1px solid #1a237e55;
+}
+
+#btnMostrarTodo:hover {
+    background-color: #e8eaf6;
+}
+
+/* --- Tablas --- */
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+}
+
+.tabla th {
+    background-color: #e8eaf6;
+    color: #1a237e;
+    text-align: left;
+    padding: 8px;
+}
+
+.tabla td {
+    padding: 8px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+
+.numero {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.rojo {
+    color: #c62828;
+    font-weight: 600;
+}
+
+/* --- Mensajes --- */
+.mensaje {
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.mensaje.ok {
+    color: #2e7d32;
+}
+
+.mensaje.error {
+    color: #c62828;
+}
+
+/* --- Tarjetas de cuotas impagas --- */
+.tarjetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.tarjeta {
+    border: 3px solid #eeeff3;
+    border-left: 6px solid #4f011e;
+    border-radius: 8px;
+    padding: 12px;
+    flex: 1 1 240px;
+    background-color: white;
+}
+
+.tarjeta h3 {
+    color: black;
+    font-size: 1rem;
+    margin-bottom: 4px;
+    text-align: center;
+}
+
+.tarjeta p {
+    margin: 2px 0;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.tarjeta button {
+    display: block;
+    margin: 8px auto 0;
+    padding: 6px 12px;
+    background-color: #105814;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.tarjeta button:hover {
+    background-color: #1b5e20;
+}
+
+.sin-resultados {
+    color: #777;
+}
+
+/* --- Pie de página --- */
+footer {
+    text-align: center;
+    padding: 16px;
+    background-color: #0d1440;
+    color: #ffffff;
+    margin-top: 24px;
+}
+
+/* --- Responsive --- */
+@media (max-width: 700px) {
+
+    header {
+        padding: 20px 12px;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    header p {
+        font-size: 0.9rem;
+    }
+
+    nav {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        padding: 12px;
+    }
+
+    nav a {
+        width: 100%;
+        text-align: center;
+        padding: 6px;
+    }
+
+    .contenedor-principal {
+        width: 100%;
+        margin: 16px auto;
+        padding: 0 10px;
+        gap: 16px;
+    }
+
+    .resumen {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .kpi {
+        width: 100%;
+        flex: none;
+    }
+
+    .fila-reportes {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .seccion {
+        width: 100%;
+        flex: none;
+        padding: 14px;
+        overflow-x: auto;
+    }
+
+    .seccion h2 {
+        font-size: 1.05rem;
+    }
+
+    /* Tablas en celulares */
+    .tabla {
+        min-width: 500px;
+    }
+
+    .tabla th,
+    .tabla td {
+        padding: 7px 6px;
+        font-size: 0.85rem;
+    }
+
+    /* Tarjetas de cuotas */
+    .tarjetas {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .tarjeta {
+        width: 100%;
+        flex: none;
+    }
+
+    .tarjeta button {
+        width: auto;
+    }
+
+    footer {
+        margin-top: 16px;
+        padding: 14px 10px;
+        font-size: 0.85rem;
+    }
+}
+
+
+
+@media (max-width: 400px) {
+
+    header h1 {
+        font-size: 1.3rem;
+    }
+
+    header p {
+        font-size: 0.8rem;
+    }
+
+    .contenedor-principal {
+        padding: 0 8px;
+    }
+
+    .kpi {
+        padding: 14px;
+    }
+
+    .kpi-valor {
+        font-size: 1.4rem;
+    }
+
+    .kpi-titulo {
+        font-size: 0.8rem;
+    }
+
+    .seccion {
+        padding: 12px;
+    }
+
+    .tarjeta {
+        padding: 10px;
+    }
+
+    .tarjeta h3 {
+        font-size: 0.95rem;
+    }
+
+    .tarjeta p {
+        font-size: 0.85rem;
+    }
+}
